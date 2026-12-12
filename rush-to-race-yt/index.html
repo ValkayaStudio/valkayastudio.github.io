@@ -16,22 +16,52 @@
     <title>Unity WebGL Player | Rush to Race</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #unity-container {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            left: 0;
+            top: 0;
+            transform: none;
+        }
+
+        #unity-canvas {
+            width: 100%;
+            height: 100%;
+            height: 100dvh; /* avoids the mobile browser toolbar issue with 100vh */
+            display: block;
+        }
+    </style>
+</head>
+<body>
     <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+        <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+        <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+                <div id="unity-progress-bar-full"></div>
+            </div>
         </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-webgl-logo"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Rush to Race</div>
-      </div>
+        <div id="unity-warning"> </div>
+        <div id="unity-footer">
+            <div id="unity-webgl-logo"></div>
+            <div id="unity-fullscreen-button"></div>
+            <div id="unity-build-title">Rush to Race</div>
+        </div>
     </div>
     <script>
 
@@ -41,6 +71,39 @@
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");
       var warningBanner = document.querySelector("#unity-warning");
+
+      function fitCanvas() {
+        const targetAspect = 16 / 9;
+        const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+        if (w / h > targetAspect) {
+          canvas.style.height = h + "px";
+          canvas.style.width = h * targetAspect + "px";
+        } else {
+          canvas.style.width = w + "px";
+          canvas.style.height = w / targetAspect + "px";
+        }
+      }
+
+      window.addEventListener("resize", fitCanvas);
+      window.addEventListener("orientationchange", () => {
+        requestAnimationFrame(fitCanvas);
+        setTimeout(fitCanvas, 100);
+        setTimeout(fitCanvas, 500);
+      });
+
+      if (screen.orientation) {
+        screen.orientation.addEventListener("change", () => {
+          requestAnimationFrame(fitCanvas);
+          setTimeout(fitCanvas, 100);
+          setTimeout(fitCanvas, 500);
+        });
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", fitCanvas);
+      }
 
       // Shows a temporary message banner/ribbon for a few seconds, or
       // a permanent error message on top of the canvas if type=='error'.
@@ -69,14 +132,16 @@
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/7a2dbded24d57e056180125b1583e7c4.loader.js";
       var config = {
-        dataUrl: buildUrl + "/7ac6229df0ba7fd2a80113ad438986cf.data.gz",
-        frameworkUrl: buildUrl + "/fe16d9714aa50323f28261e63489ccee.framework.js.gz",
-        codeUrl: buildUrl + "/5cb7ea6682fbc9796eca25866c878b39.wasm.gz",
+        dataUrl: buildUrl + "/be1134e630297bcebcb274258a04ab74.data",
+        frameworkUrl: buildUrl + "/bf9b071ac08a5335f2ba6ed3bee1ca4e.framework.js",
+        codeUrl: buildUrl + "/fc6f1592b35434fc7e21f5c841edde96.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Indvalkaya Studio",
         productName: "Rush to Race",
         productVersion: "1.2.0",
         showBanner: unityShowBanner,
+        matchWebGLToCanvasSize: true,   // Unity resizes the render buffer when the canvas size changes
+        devicePixelRatio: 1,            // lower it (or 0 to use the device's value) to trade sharpness for performance
       };
 
       // By default, Unity keeps WebGL canvas render target size matched with
@@ -111,12 +176,11 @@
 
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // Desktop style: preserve the 16:9 game aspect ratio and fit it inside the viewport.
+        container.className = "unity-desktop";
       }
 
+      fitCanvas();
       loadingBar.style.display = "block";
 
       var script = document.createElement("script");
@@ -124,18 +188,18 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                loadingBar.style.display = "none";
-                fullscreenButton.onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-              }).catch((message) => {
-                alert(message);
-              });
-            };
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch((message) => {
+          alert(message);
+        });
+      };
 
       document.body.appendChild(script);
 
     </script>
-  </body>
+</body>
 </html>
