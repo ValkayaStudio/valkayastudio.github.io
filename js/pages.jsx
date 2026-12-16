@@ -103,8 +103,7 @@ function GamesPage() {
             <p className="eyebrow">Our portfolio</p>
             <h1 className="page-title">Our <em>games</em></h1>
             <p className="page-subtitle">
-                Our first racing game is built to be played in short sessions
-                and remembered for long ones — with more titles on the way.
+                Discover our lineup of offline racing and action games, made for quick sessions and unforgettable runs.
             </p>
 
             <div className="games-grid">
@@ -118,7 +117,7 @@ function GamesPage() {
                         <div className="game-body">
                             <div className="game-badges">
                                 <span className="badge badge-genre">{game.genre}</span>
-                                <span className="badge badge-rating">{game.rating}</span>
+                                {game.rating && <span className="badge badge-rating">{game.rating}</span>}
                                 <span className={`badge ${game.status === 'live' ? 'badge-status-live' : 'badge-status-coming'}`}>
                                     {game.status === 'live' ? '● Live' : '◎ Coming soon'}
                                 </span>
@@ -128,13 +127,19 @@ function GamesPage() {
                             <div className="game-actions">
                                 {game.store
                                     ? <a className="btn btn-primary" href={game.store}><Icon d={icons.download} size={14} />Download</a>
-                                    : <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Watch trailer</a>
+                                    : game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Watch trailer</a>
                                 }
-                                {game.store && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Trailer</a>}
+                                {game.store && game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Trailer</a>}
                             </div>
                         </div>
                     </div>
                 ))}
+            </div>
+
+            <div className="game-actions" style={{ justifyContent: 'center', marginTop: 24 }}>
+                <a className="btn btn-primary" href="./media/duckfall-1_0_0.zip" download="duckfall-1_0_0.zip">
+                    <Icon d={icons.download} size={14} />Download Duckfall 1.0.0
+                </a>
             </div>
 
             <div className="divider" />
