@@ -265,16 +265,28 @@ function ContactPage() {
 const PRIVACY_COMPANY = "Valkaya Studio";
 const PRIVACY_EMAIL = "dev@indvalkayastudios.com";
 // Update this date every time the policy text changes
-const PRIVACY_LAST_UPDATED = "October 23, 2026";
+const PRIVACY_LAST_UPDATED = "December 16, 2026";
 
 const PRIVACY_GAMES = [
     {
         id: "rush-to-race",
         name: "Rush to Race : Hill Racing",
+        store: "https://play.google.com/store/apps/details?id=com.indvalkaya.rushToRace",
     },
     {
         id: "race-riot",
         name: "Race Riot : Car Crash",
+        store: "https://play.google.com/store/apps/details?id=com.indvalkaya.raceriot",
+    },
+    {
+        id: "gledekan-racing",
+        name: "Gledekan Racing",
+        store: "https://play.google.com/store/apps/details?id=com.indvalkaya.gledekanracing",
+    },
+    {
+        id: "duckfall-protocol",
+        name: "Duckfall Protocol",
+        store: "https://play.google.com/store/apps/details?id=com.indovalkaya.duckfallprotocol",
     },
 ];
 
@@ -316,7 +328,11 @@ function PrivacyPolicyBody({ game }) {
             </p>
 
             <h2>Information We Collect</h2>
-            <h3>Collected automatically when you play</h3>
+            <h3>Information collected when you play</h3>
+            <p>
+                The information collected can vary by game, version, device, and the features you use. Depending on the title,
+                this may include:
+            </p>
             <ul>
                 <li>
                     <strong>Device and app information:</strong> device model, operating system and version, language,
@@ -348,11 +364,13 @@ function PrivacyPolicyBody({ game }) {
                 email address, and message. The website form is processed by our form provider, Formspree.
             </p>
 
-            <h3>Information we do not collect</h3>
-            {/* VERIFY every sentence in this block against what the game really does */}
+            <h3>Accounts and optional online features</h3>
             <p>
-                The game does not require an account, and we do not ask for your name, email address, contacts, photos,
-                microphone, or precise location in order to play.
+                Most gameplay does not require you to create a Valkaya account. Duckfall Protocol offers cloud saves and
+                leaderboards, which require an internet connection and may use services provided by the platform or other
+                third parties. Information used for those features, such as game progress, scores, or a platform identifier,
+                is handled by the relevant service under its own privacy terms. You can play the core game offline, but
+                online features will not be available without a connection.
             </p>
 
             <h2>How We Use Information</h2>
@@ -374,28 +392,18 @@ function PrivacyPolicyBody({ game }) {
             </p>
 
             <h2>Consent and Your Choices</h2>
-            <ul>
-                <li>
-                    <strong>In-game choice:</strong> when you first open the game we ask whether you agree to analytics and
-                    advertising data use. The game does not start that collection until you answer. You can turn these
-                    privacy options on or off at any time in the game's Settings screen.
-                </li>
-                <li>
-                    <strong>Android:</strong> you can reset your advertising ID or opt out of ad personalization in
-                    Settings &gt; Google &gt; Ads.
-                </li>
-                <li>
-                    <strong>iOS:</strong> you can turn off tracking per app in Settings &gt; Privacy &amp; Security &gt; Tracking.
-                </li>
-                <li>
-                    Opting out of personalized ads does not remove ads from the game; the ads you see will just be less relevant.
-                </li>
-            </ul>
+            <p>
+                Available privacy controls depend on the game, platform, and region. Where a game provides privacy or advertising
+                choices, you can use its in-game settings. You can also review your device's advertising and tracking settings.
+                Turning off ad personalization may not remove ads; it may make them less relevant. Where required by law, we
+                request consent before the relevant processing begins.
+            </p>
 
             <h2>Third-Party Services</h2>
             <p>
-                We use third-party services that may collect information directly from your device. They process it under
-                their own privacy policies:
+                Depending on the game, version, and features you use, third-party services may support analytics, crash
+                diagnostics, advertising, platform features, or website communications. The services listed below may not
+                be used in every game or version. These providers process information under their own privacy policies:
             </p>
             <ul>
                 {sdks.map((sdk) => (
@@ -414,11 +422,9 @@ function PrivacyPolicyBody({ game }) {
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
                 We are not responsible for the privacy practices of third parties.
             </p>
-            {/* VERIFY: if Essential Kit's billing, game-services, cloud or notification features are enabled,
-                add the underlying platform services (Google Play, Game Center, etc.) to this section */}
             <p>
-                The game also uses VoxelBusters Essential Kit, a Unity plugin that gives the game access to native device
-                features. It is not an analytics or advertising service.
+                Some games use VoxelBusters Essential Kit to access native device or platform features. Platform services
+                used for features such as cloud saves or leaderboards may have their own data practices and terms.
             </p>
 
             <h2>How We Share Information</h2>
@@ -442,13 +448,12 @@ function PrivacyPolicyBody({ game }) {
             </p>
 
             <h2>Data Retention</h2>
-            <ul>
-                {/* VERIFY: set the same retention period in the Firebase console */}
-                <li>Analytics and crash data are kept for up to 14 months, then automatically deleted.</li>
-                <li>Messages you send us are kept for as long as needed to respond and for a reasonable period afterwards.</li>
-                <li>Data held by advertising partners follows their own retention policies.</li>
-                <li>We may keep information longer where the law requires it, or to resolve disputes and enforce our agreements.</li>
-            </ul>
+            <p>
+                We retain information only for as long as reasonably necessary for the purposes described in this policy,
+                including to provide the games, respond to messages, meet legal obligations, resolve disputes, and enforce
+                our agreements. Retention periods may differ by information type and provider. Data held by third-party
+                services is subject to their own retention policies.
+            </p>
 
             <h2>Data Security</h2>
             <p>
@@ -469,8 +474,8 @@ function PrivacyPolicyBody({ game }) {
                     <strong>EEA and UK:</strong> you may also lodge a complaint with your local data protection authority.
                 </li>
                 <li>
-                    <strong>California and other US states:</strong> you may opt out of the "sale" or "sharing" of personal
-                    information for advertising by changing your choice in the game's Settings, or by emailing us.
+                    <strong>California and other US states:</strong> where applicable, you may opt out of the "sale" or
+                    "sharing" of personal information for advertising using available in-game privacy controls or by emailing us.
                 </li>
                 <li>
                     <strong>Other regions:</strong> local data protection laws may give you additional rights. Contact us and
@@ -480,27 +485,20 @@ function PrivacyPolicyBody({ game }) {
             <h3>How to make a request, including deletion</h3>
             <p>
                 Email {mail} with the subject "Privacy request", the name of the game, and what you would like us to do.
-                Because the game does not use accounts, we may ask for your device's advertising ID or app installation ID
-                to find your data, and we may need to confirm that the request is yours. We aim to respond within 30 days,
-                and in any case within the time required by applicable law.
+                Depending on the game and feature, we may need details such as an app installation or platform identifier
+                to locate relevant information, and may need to confirm that the request is yours. We aim to respond within
+                30 days, and in any case within the time required by applicable law.
             </p>
 
             <h2>Children's Privacy</h2>
             <p>
-                {subject === "our mobile games" ? "Our games are" : <>{subject} is</>} suitable for players of all ages and
-                is a general audience product. We do not knowingly collect personal information from children under 13 (or
-                under the minimum age of digital consent in your country, which can be as high as 16) without the consent
-                of a parent or guardian.
-            </p>
-            {/* VERIFY: keep this paragraph only if the game really has a neutral age screen and really turns off
-                personalized ads and the advertising ID for players under the applicable age */}
-            <p>
-                Where a player tells us that they are under the applicable age, we do not show personalized ads, we do not
-                use their advertising identifier, and we limit data collection to what is needed to run the game.
+                Age ratings and audience suitability may differ by game and region; please check the relevant app-store
+                listing. We do not knowingly collect personal information from children under 13 (or under the minimum age
+                of digital consent in your country, which can be as high as 16) without the consent of a parent or guardian.
             </p>
             <p>
-                If you are a parent or guardian and believe your child has given us personal information, please contact us
-                at {mail}. We will delete it and stop any further collection.
+                If you are a parent or guardian and believe a child has provided personal information in connection with a
+                game, please contact us at {mail}. We will review the request and take appropriate action as required by law.
             </p>
 
             <h2>Changes to This Policy</h2>
@@ -549,6 +547,7 @@ function PrivacyPolicyPage({ subpage }) {
                 {PRIVACY_GAMES.map((game) => (
                     <li key={game.id}>
                         <a href={`#privacy/${game.id}`}>{game.name} Privacy Policy</a>
+                        {game.store && <> (<a href={game.store} target="_blank" rel="noopener noreferrer">Google Play listing and Data safety</a>)</>}
                     </li>
                 ))}
             </ul>
@@ -562,7 +561,7 @@ function PrivacyPolicyPage({ subpage }) {
 // ─────────────────────────────────────────────
 const TERMS_COMPANY = "Valkaya Studio";
 const TERMS_EMAIL = "dev@indvalkayastudios.com";
-const TERMS_LAST_UPDATED = "October 23, 2026";
+const TERMS_LAST_UPDATED = "December 16, 2026";
 const TERMS_GAMES = PRIVACY_GAMES;
 
 function TermsOfServiceBody({ game }) {
@@ -581,8 +580,9 @@ function TermsOfServiceBody({ game }) {
 
             <h2>Eligibility</h2>
             <p>
-                Our games are intended for players of all ages. If you are under the age required in your country to agree to
-                legal terms, your parent or guardian must review and agree to these Terms on your behalf.
+                Game age ratings and availability may differ by title and region. Check the relevant app-store listing before
+                installing. If you are under the age required in your country to agree to legal terms, your parent or guardian
+                must review and agree to these Terms on your behalf.
             </p>
 
             <h2>License and Use</h2>
@@ -592,16 +592,20 @@ function TermsOfServiceBody({ game }) {
                 except as allowed by law.
             </p>
 
-            <h2>Gameplay, Availability, and Updates</h2>
+            <h2>Gameplay, Online Features, and Availability</h2>
             <p>
-                We may update, improve, suspend, or discontinue features of the game at any time. We do not guarantee that the
-                game will always be available, error-free, or compatible with every device.
+                Some games can be played offline. Duckfall Protocol also offers cloud saves and leaderboards, which require
+                an internet connection and may depend on third-party platform services, their availability, and their terms.
+                We cannot guarantee that online features will always be available or that progress can always be synchronized.
+                We may update, improve, suspend, or discontinue game features at any time and do not guarantee compatibility
+                with every device.
             </p>
 
             <h2>Ads and Analytics</h2>
             <p>
-                The game may use advertising and analytics services to support operation, measure performance, and improve
-                gameplay. These services may process device and usage data as explained in our Privacy Policy.
+                Depending on the game, version, and your choices, advertising or analytics services may be used to support
+                the game, measure performance, or improve gameplay. These services may process device and usage information
+                as explained in our Privacy Policy and their own policies.
             </p>
 
             <h2>Player Conduct</h2>
