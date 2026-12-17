@@ -27,7 +27,7 @@ function AboutPage() {
 
             <div className="about-grid">
                 {[
-                    { num: "2", label: "Games shipped" },
+                    { num: "4", label: "Games shipped" },
                     // { num: "2M+", label: "Players worldwide" },
                     // { num: "4.7★", label: "Average store rating" },
                     { num: "2026", label: "Founded" },
