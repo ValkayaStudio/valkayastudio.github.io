@@ -130,16 +130,11 @@ function GamesPage() {
                                     : game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Watch trailer</a>
                                 }
                                 {game.store && game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Trailer</a>}
+                                {game.demo && <a className="btn btn-ghost" href={game.demo} download="duckfall-1_0_0.zip"><Icon d={icons.download} size={14} />Download Windows Demo</a>}
                             </div>
                         </div>
                     </div>
                 ))}
-            </div>
-
-            <div className="game-actions" style={{ justifyContent: 'center', marginTop: 24 }}>
-                <a className="btn btn-primary" href="./media/duckfall-1_0_0.zip" download="duckfall-1_0_0.zip">
-                    <Icon d={icons.download} size={14} />Download Duckfall 1.0.0
-                </a>
             </div>
 
             <div className="divider" />

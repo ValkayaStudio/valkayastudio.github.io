@@ -51,5 +51,6 @@ const GAMES = [
     iconColor: "#67E8F9",
     iconFallback: "gamepad",
     store: "https://play.google.com/store/apps/details?id=com.indovalkaya.duckfallprotocol",
+    demo: "./media/duckfall-1_0_0.zip",
   },
 ];
