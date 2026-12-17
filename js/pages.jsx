@@ -126,7 +126,7 @@ function GamesPage() {
                             <div className="game-desc">{game.desc}</div>
                             <div className="game-actions">
                                 {game.store
-                                    ? <a className="btn btn-primary" href={game.store}><Icon d={icons.download} size={14} />Download</a>
+                                    ? <a className="btn btn-primary" href={game.store}><Icon d={icons.download} size={14} />Get from Google Play</a>
                                     : game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Watch trailer</a>
                                 }
                                 {game.store && game.trailer && <a className="btn btn-ghost" href={game.trailer}><Icon d={icons.arrow} size={14} />Trailer</a>}
