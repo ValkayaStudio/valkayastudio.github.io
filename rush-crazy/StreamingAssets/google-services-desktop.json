@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "527756259839",
+    "project_id": "rush-to-race-prod",
+    "storage_bucket": "rush-to-race-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:527756259839:android:d02ef37e709138e7b3b7ca",
+        "android_client_info": {
+          "package_name": "com.indvalkaya.rushToRace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZlPUbc54lpcNMI8CLsWVdfVHrLugYEz8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
