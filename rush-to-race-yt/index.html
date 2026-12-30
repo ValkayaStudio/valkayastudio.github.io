@@ -72,35 +72,35 @@
     // If needed please uncomment section below to show a temporary message 
     // banner/ribbon for a few seconds, or a permanent error message on top 
     // of the canvas if type=='error'.
-    function unityShowBanner(msg, type) {
-      // function updateBannerVisibility() {
-      //   warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-      // }
-      // var div = document.createElement('div');
-      // div.innerHTML = msg;
-      // warningBanner.appendChild(div);
-      // if (type == 'error') div.style = 'background: red; padding: 10px;';
-      // else {
-      //   if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-      //   setTimeout(function() {
-      //     warningBanner.removeChild(div);
-      //     updateBannerVisibility();
-      //   }, 5000);
-      // }
-      // updateBannerVisibility();
+    function showBanner(msg, type) {
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      var div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type == 'error') div.style = 'background: red; padding: 10px;';
+      else {
+        if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+        setTimeout(function() {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
     }
 
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/7a2dbded24d57e056180125b1583e7c4.loader.js";
+    var loaderUrl = buildUrl + "/e44a56aec4ea4bd146e240f5611f96db.loader.js";
     var config = {
-      dataUrl: buildUrl + "/45e9a574d40b27993aa94e9d3ac0024b.data",
-      frameworkUrl: buildUrl + "/851b6a18b4d2aba03dae9f9cc447e4e3.framework.js",
-        codeUrl: buildUrl + "/f7d7bcef8c368d1946c40c19207da3a5.wasm",
+      dataUrl: buildUrl + "/3a657e0046085ac6af6a9f18280f6774.data",
+      frameworkUrl: buildUrl + "/26d1689eca7bb129d6e215135df3fa0a.framework.js",
+        codeUrl: buildUrl + "/06f225f2992ce89d769c556ffe4ccde0.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Indvalkaya Studio",
       productName: "Rush to Race",
       productVersion: "1.2.0",
-      showBanner: unityShowBanner,
+      showBanner: showBanner,
     };
 
     // By default, Unity keeps WebGL canvas render target size matched with
@@ -122,7 +122,7 @@
 
       // To lower canvas resolution on mobile devices to gain some
       // performance, uncomment the following line:
-      // config.devicePixelRatio = 1;
+      config.devicePixelRatio = 1;
 
     }
 
